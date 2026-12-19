@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#172327">
+    <meta name="description" content="潮の満ち引きとともに、嚴島神社を歩く3Dインタラクティブマップ。">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <title>嚴島神社 · 3D インタラクティブマップ</title>
+    <script type="module" crossorigin src="./assets/index-ITm0_YTS.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-Pqiwp0Fn.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-webgl-RDYiQIFc.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CcNRJexI.css">
+  </head>
+  <body>
+    <main id="experience">
+      <div id="view"></div>
+      <header class="topbar">
+        <div class="identity">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M4 8c6.5 2.4 21.5 2.4 28 0M5 12h26M8 18h20M12 11l-2 17m14-17 2 17M18 12v6" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg></span>
+          <div><h1 data-i="title">嚴島神社</h1><p data-i="subtitle">3D インタラクティブマップ</p></div>
+        </div>
+        <div class="top-actions">
+          <button id="sound" class="glass icon-button" type="button" aria-pressed="false"><span id="sound-icon" aria-hidden="true"></span><span data-i="sound">環境音</span></button>
+          <button id="bob" class="glass icon-button" type="button" aria-pressed="true"><span id="bob-icon" aria-hidden="true"></span><span data-i="bob">歩行の揺れ</span></button>
+          <select id="language" class="glass" aria-label="言語">
+            <option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option>
+          </select>
+        </div>
+      </header>
+
+      <aside class="places glass">
+        <button class="places-toggle" id="places-toggle" type="button" aria-controls="places-list" aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Zm6-2v14m6-12v14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span data-i="places">散策地点</span><span class="chevron" aria-hidden="true"></span>
+        </button>
+        <div id="places-list"></div>
+      </aside>
+
+      <div id="loading" class="glass" role="status"><span class="spinner" aria-hidden="true"></span><span id="loading-text"></span></div>
+      <div id="reticle" aria-hidden="true"></div>
+      <div id="toast" class="glass" role="status" hidden></div>
+      <footer>
+        <div id="touch-controls" aria-label="移動" hidden>
+          <button type="button" data-move="KeyW" aria-label="↑">↑</button>
+          <button type="button" data-move="KeyA" aria-label="←">←</button>
+          <button type="button" data-move="KeyS" aria-label="↓">↓</button>
+          <button type="button" data-move="KeyD" aria-label="→">→</button>
+        </div>
+        <div class="controls glass">
+          <section class="tide">
+            <div class="section-heading">
+              <label for="tide" data-i="tide">潮位</label>
+              <output id="tide-value" for="tide"></output>
+              <span id="access" class="access"></span>
+            </div>
+            <div class="tide-row">
+              <button id="low" type="button" data-i="low">干潮</button>
+              <input id="tide" type="range" step="0.01">
+              <button id="high" type="button" data-i="high">満潮</button>
+            </div>
+          </section>
+          <section class="time">
+            <div class="section-heading" data-i="time" id="time-label">時間帯</div>
+            <div id="times" aria-labelledby="time-label" role="group"></div>
+          </section>
+        </div>
+        <div class="help" id="help" data-i="help"></div>
+      </footer>
+    </main>
+  </body>
+</html>
